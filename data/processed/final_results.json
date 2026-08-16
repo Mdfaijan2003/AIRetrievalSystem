@@ -1,0 +1,812 @@
+[
+  {
+    "questionId": "q001",
+    "documentId": "alice_wonderland",
+    "bucket": "beginning",
+    "k": 1,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q001",
+    "documentId": "alice_wonderland",
+    "bucket": "beginning",
+    "k": 3,
+    "fixedHit": 1,
+    "paragraphHit": 1,
+    "rrfHit": 1
+  },
+  {
+    "questionId": "q001",
+    "documentId": "alice_wonderland",
+    "bucket": "beginning",
+    "k": 5,
+    "fixedHit": 1,
+    "paragraphHit": 1,
+    "rrfHit": 1
+  },
+  {
+    "questionId": "q002",
+    "documentId": "alice_wonderland",
+    "bucket": "middle",
+    "k": 1,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q002",
+    "documentId": "alice_wonderland",
+    "bucket": "middle",
+    "k": 3,
+    "fixedHit": 0,
+    "paragraphHit": 1,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q002",
+    "documentId": "alice_wonderland",
+    "bucket": "middle",
+    "k": 5,
+    "fixedHit": 0,
+    "paragraphHit": 1,
+    "rrfHit": 1
+  },
+  {
+    "questionId": "q003",
+    "documentId": "alice_wonderland",
+    "bucket": "end",
+    "k": 1,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q003",
+    "documentId": "alice_wonderland",
+    "bucket": "end",
+    "k": 3,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q003",
+    "documentId": "alice_wonderland",
+    "bucket": "end",
+    "k": 5,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q004",
+    "documentId": "cuad_01",
+    "bucket": "beginning",
+    "k": 1,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q004",
+    "documentId": "cuad_01",
+    "bucket": "beginning",
+    "k": 3,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q004",
+    "documentId": "cuad_01",
+    "bucket": "beginning",
+    "k": 5,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q005",
+    "documentId": "cuad_01",
+    "bucket": "middle",
+    "k": 1,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q005",
+    "documentId": "cuad_01",
+    "bucket": "middle",
+    "k": 3,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q005",
+    "documentId": "cuad_01",
+    "bucket": "middle",
+    "k": 5,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q006",
+    "documentId": "cuad_01",
+    "bucket": "end",
+    "k": 1,
+    "fixedHit": 1,
+    "paragraphHit": 0,
+    "rrfHit": 1
+  },
+  {
+    "questionId": "q006",
+    "documentId": "cuad_01",
+    "bucket": "end",
+    "k": 3,
+    "fixedHit": 1,
+    "paragraphHit": 0,
+    "rrfHit": 1
+  },
+  {
+    "questionId": "q006",
+    "documentId": "cuad_01",
+    "bucket": "end",
+    "k": 5,
+    "fixedHit": 1,
+    "paragraphHit": 0,
+    "rrfHit": 1
+  },
+  {
+    "questionId": "q007",
+    "documentId": "cuad_02",
+    "bucket": "beginning",
+    "k": 1,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q007",
+    "documentId": "cuad_02",
+    "bucket": "beginning",
+    "k": 3,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q007",
+    "documentId": "cuad_02",
+    "bucket": "beginning",
+    "k": 5,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q008",
+    "documentId": "cuad_02",
+    "bucket": "middle",
+    "k": 1,
+    "fixedHit": 0,
+    "paragraphHit": 1,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q008",
+    "documentId": "cuad_02",
+    "bucket": "middle",
+    "k": 3,
+    "fixedHit": 1,
+    "paragraphHit": 1,
+    "rrfHit": 1
+  },
+  {
+    "questionId": "q008",
+    "documentId": "cuad_02",
+    "bucket": "middle",
+    "k": 5,
+    "fixedHit": 1,
+    "paragraphHit": 1,
+    "rrfHit": 1
+  },
+  {
+    "questionId": "q009",
+    "documentId": "cuad_02",
+    "bucket": "end",
+    "k": 1,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q009",
+    "documentId": "cuad_02",
+    "bucket": "end",
+    "k": 3,
+    "fixedHit": 1,
+    "paragraphHit": 0,
+    "rrfHit": 1
+  },
+  {
+    "questionId": "q009",
+    "documentId": "cuad_02",
+    "bucket": "end",
+    "k": 5,
+    "fixedHit": 1,
+    "paragraphHit": 0,
+    "rrfHit": 1
+  },
+  {
+    "questionId": "q010",
+    "documentId": "cuad_03",
+    "bucket": "beginning",
+    "k": 1,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q010",
+    "documentId": "cuad_03",
+    "bucket": "beginning",
+    "k": 3,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q010",
+    "documentId": "cuad_03",
+    "bucket": "beginning",
+    "k": 5,
+    "fixedHit": 1,
+    "paragraphHit": 1,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q011",
+    "documentId": "cuad_03",
+    "bucket": "middle",
+    "k": 1,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q011",
+    "documentId": "cuad_03",
+    "bucket": "middle",
+    "k": 3,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q011",
+    "documentId": "cuad_03",
+    "bucket": "middle",
+    "k": 5,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q012",
+    "documentId": "cuad_03",
+    "bucket": "end",
+    "k": 1,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q012",
+    "documentId": "cuad_03",
+    "bucket": "end",
+    "k": 3,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q012",
+    "documentId": "cuad_03",
+    "bucket": "end",
+    "k": 5,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q013",
+    "documentId": "cuad_04",
+    "bucket": "beginning",
+    "k": 1,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q013",
+    "documentId": "cuad_04",
+    "bucket": "beginning",
+    "k": 3,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q013",
+    "documentId": "cuad_04",
+    "bucket": "beginning",
+    "k": 5,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q014",
+    "documentId": "cuad_04",
+    "bucket": "middle",
+    "k": 1,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q014",
+    "documentId": "cuad_04",
+    "bucket": "middle",
+    "k": 3,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q014",
+    "documentId": "cuad_04",
+    "bucket": "middle",
+    "k": 5,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q015",
+    "documentId": "cuad_04",
+    "bucket": "end",
+    "k": 1,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q015",
+    "documentId": "cuad_04",
+    "bucket": "end",
+    "k": 3,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q015",
+    "documentId": "cuad_04",
+    "bucket": "end",
+    "k": 5,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q016",
+    "documentId": "cuad_05",
+    "bucket": "beginning",
+    "k": 1,
+    "fixedHit": 1,
+    "paragraphHit": 0,
+    "rrfHit": 1
+  },
+  {
+    "questionId": "q016",
+    "documentId": "cuad_05",
+    "bucket": "beginning",
+    "k": 3,
+    "fixedHit": 1,
+    "paragraphHit": 1,
+    "rrfHit": 1
+  },
+  {
+    "questionId": "q016",
+    "documentId": "cuad_05",
+    "bucket": "beginning",
+    "k": 5,
+    "fixedHit": 1,
+    "paragraphHit": 1,
+    "rrfHit": 1
+  },
+  {
+    "questionId": "q017",
+    "documentId": "cuad_05",
+    "bucket": "middle",
+    "k": 1,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q017",
+    "documentId": "cuad_05",
+    "bucket": "middle",
+    "k": 3,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q017",
+    "documentId": "cuad_05",
+    "bucket": "middle",
+    "k": 5,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q018",
+    "documentId": "cuad_05",
+    "bucket": "end",
+    "k": 1,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q018",
+    "documentId": "cuad_05",
+    "bucket": "end",
+    "k": 3,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q018",
+    "documentId": "cuad_05",
+    "bucket": "end",
+    "k": 5,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q019",
+    "documentId": "cuad_06",
+    "bucket": "beginning",
+    "k": 1,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q019",
+    "documentId": "cuad_06",
+    "bucket": "beginning",
+    "k": 3,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q019",
+    "documentId": "cuad_06",
+    "bucket": "beginning",
+    "k": 5,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q020",
+    "documentId": "cuad_06",
+    "bucket": "middle",
+    "k": 1,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q020",
+    "documentId": "cuad_06",
+    "bucket": "middle",
+    "k": 3,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q020",
+    "documentId": "cuad_06",
+    "bucket": "middle",
+    "k": 5,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q021",
+    "documentId": "cuad_06",
+    "bucket": "end",
+    "k": 1,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q021",
+    "documentId": "cuad_06",
+    "bucket": "end",
+    "k": 3,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q021",
+    "documentId": "cuad_06",
+    "bucket": "end",
+    "k": 5,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q022",
+    "documentId": "james_watt",
+    "bucket": "beginning",
+    "k": 1,
+    "fixedHit": 1,
+    "paragraphHit": 1,
+    "rrfHit": 1
+  },
+  {
+    "questionId": "q022",
+    "documentId": "james_watt",
+    "bucket": "beginning",
+    "k": 3,
+    "fixedHit": 1,
+    "paragraphHit": 1,
+    "rrfHit": 1
+  },
+  {
+    "questionId": "q022",
+    "documentId": "james_watt",
+    "bucket": "beginning",
+    "k": 5,
+    "fixedHit": 1,
+    "paragraphHit": 1,
+    "rrfHit": 1
+  },
+  {
+    "questionId": "q023",
+    "documentId": "james_watt",
+    "bucket": "middle",
+    "k": 1,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q023",
+    "documentId": "james_watt",
+    "bucket": "middle",
+    "k": 3,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q023",
+    "documentId": "james_watt",
+    "bucket": "middle",
+    "k": 5,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q024",
+    "documentId": "james_watt",
+    "bucket": "end",
+    "k": 1,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q024",
+    "documentId": "james_watt",
+    "bucket": "end",
+    "k": 3,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q024",
+    "documentId": "james_watt",
+    "bucket": "end",
+    "k": 5,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q025",
+    "documentId": "moby_dick",
+    "bucket": "beginning",
+    "k": 1,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q025",
+    "documentId": "moby_dick",
+    "bucket": "beginning",
+    "k": 3,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q025",
+    "documentId": "moby_dick",
+    "bucket": "beginning",
+    "k": 5,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q026",
+    "documentId": "moby_dick",
+    "bucket": "middle",
+    "k": 1,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q026",
+    "documentId": "moby_dick",
+    "bucket": "middle",
+    "k": 3,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q026",
+    "documentId": "moby_dick",
+    "bucket": "middle",
+    "k": 5,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q027",
+    "documentId": "moby_dick",
+    "bucket": "end",
+    "k": 1,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q027",
+    "documentId": "moby_dick",
+    "bucket": "end",
+    "k": 3,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q027",
+    "documentId": "moby_dick",
+    "bucket": "end",
+    "k": 5,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q028",
+    "documentId": "tale_of_two_cities",
+    "bucket": "beginning",
+    "k": 1,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q028",
+    "documentId": "tale_of_two_cities",
+    "bucket": "beginning",
+    "k": 3,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q028",
+    "documentId": "tale_of_two_cities",
+    "bucket": "beginning",
+    "k": 5,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q029",
+    "documentId": "tale_of_two_cities",
+    "bucket": "middle",
+    "k": 1,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q029",
+    "documentId": "tale_of_two_cities",
+    "bucket": "middle",
+    "k": 3,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q029",
+    "documentId": "tale_of_two_cities",
+    "bucket": "middle",
+    "k": 5,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q030",
+    "documentId": "tale_of_two_cities",
+    "bucket": "end",
+    "k": 1,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q030",
+    "documentId": "tale_of_two_cities",
+    "bucket": "end",
+    "k": 3,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  },
+  {
+    "questionId": "q030",
+    "documentId": "tale_of_two_cities",
+    "bucket": "end",
+    "k": 5,
+    "fixedHit": 0,
+    "paragraphHit": 0,
+    "rrfHit": 0
+  }
+]

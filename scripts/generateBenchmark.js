@@ -1,84 +1,25 @@
 import fs from "fs/promises";
-import { pipeline } from "@huggingface/transformers";
+
+const OLLAMA_URL = "https://ollama.com/api/chat";
+const MODEL = "gemma4:31b";
 
 const DOCUMENT_DIR = "data/documents";
 
 const CHUNK_FILE = "data/processed/paragraph_chunks.json";
 
-const FIXED_FILE = "data/processed/embedded_fixed_chunks.json";
+const OUTPUT_FILE = "data/processed/benchmark.json";
 
-const PARAGRAPH_FILE = "data/processed/embedded_paragraph_chunks.json";
+// ============================================================
+// CONFIG
+// ============================================================
 
-const BENCHMARK_FILE = "data/processed/benchmark.json";
+const BUCKETS = ["beginning", "middle", "end"];
 
-const RESULTS_FILE = "data/processed/results.json";
+const MAX_RETRIES = 3;
 
-const CSV_FILE = "data/processed/results.csv";
-
-const CHART_FILE = "data/processed/results.html";
-
-let extractor;
-
-// ==================================================
-// EMBEDDING
-// ==================================================
-
-async function getExtractor() {
-  if (!extractor) {
-    console.log("Loading embedding model...");
-
-    extractor = await pipeline(
-      "feature-extraction",
-      "Xenova/all-MiniLM-L6-v2",
-      {
-        dtype: "q8",
-      },
-    );
-
-    console.log("Embedding model loaded!");
-  }
-
-  return extractor;
-}
-
-async function createEmbedding(text) {
-  const model = await getExtractor();
-
-  const output = await model(text, {
-    pooling: "mean",
-    normalize: true,
-  });
-
-  return Array.from(output.data);
-}
-
-// ==================================================
-// COSINE SIMILARITY
-// ==================================================
-
-function cosineSimilarity(a, b) {
-  let dot = 0;
-  let normA = 0;
-  let normB = 0;
-
-  for (let i = 0; i < a.length; i++) {
-    dot += a[i] * b[i];
-
-    normA += a[i] * a[i];
-
-    normB += b[i] * b[i];
-  }
-
-  if (normA === 0 || normB === 0) {
-    return 0;
-  }
-
-  return dot / (Math.sqrt(normA) * Math.sqrt(normB));
-}
-
-// ==================================================
+// ============================================================
 // TARGET CHUNK
-// ==================================================
+// ============================================================
 
 function getTargetChunk(chunks, documentId, bucket) {
   const documentChunks = chunks.filter(
@@ -90,7 +31,7 @@ function getTargetChunk(chunks, documentId, bucket) {
   let target;
 
   if (bucket === "beginning") {
-    min = 0;
+    min = 0.0;
     max = 0.1;
     target = 0.05;
   } else if (bucket === "middle") {
@@ -107,8 +48,8 @@ function getTargetChunk(chunks, documentId, bucket) {
     (chunk) => chunk.position >= min && chunk.position <= max,
   );
 
-  if (candidates.length === 0) {
-    throw new Error(`No ${bucket} chunk for ${documentId}`);
+  if (!candidates.length) {
+    throw new Error(`No ${bucket} chunk found for ${documentId}`);
   }
 
   candidates.sort(
@@ -118,135 +59,448 @@ function getTargetChunk(chunks, documentId, bucket) {
   return candidates[0];
 }
 
-// ==================================================
-// SENTENCES
-// ==================================================
+// ============================================================
+// OLLAMA REQUEST
+// ============================================================
 
-function getSentences(text) {
-  return text.replace(/\s+/g, " ").match(/[^.!?]+[.!?]/g) || [];
+async function askOllama(prompt) {
+  const response = await fetch(OLLAMA_URL, {
+    method: "POST",
+
+    headers: {
+      Authorization: `Bearer ${process.env.OLLAMA_API_KEY}`,
+
+      "Content-Type": "application/json",
+    },
+
+    body: JSON.stringify({
+      model: MODEL,
+
+      messages: [
+        {
+          role: "system",
+
+          content: `
+You are generating high-quality retrieval benchmark data.
+
+Return ONLY valid JSON.
+Never return markdown.
+Never explain your answer.
+`,
+        },
+
+        {
+          role: "user",
+          content: prompt,
+        },
+      ],
+
+      stream: false,
+
+      options: {
+        temperature: 0.1,
+      },
+    }),
+  });
+
+  if (!response.ok) {
+    const errorText = await response.text();
+
+    throw new Error(`Ollama API ${response.status}: ${errorText}`);
+  }
+
+  const data = await response.json();
+
+  const content = data?.message?.content;
+
+  if (!content) {
+    console.log("Full Ollama response:");
+
+    console.log(JSON.stringify(data, null, 2));
+
+    throw new Error("Ollama returned empty content.");
+  }
+
+  return content.trim();
 }
 
-// ==================================================
-// EXTRACT EXACT ANSWER
-// ==================================================
+// ============================================================
+// JSON PARSER
+// ============================================================
 
-function getAnswer(chunk, documentText) {
-  const originalText = documentText.slice(chunk.startChar, chunk.endChar);
+function parseJSON(content) {
+  let cleaned = content
+    .replace(/^```json\s*/i, "")
+    .replace(/^```\s*/i, "")
+    .replace(/```\s*$/i, "")
+    .trim();
 
-  const sentences = getSentences(originalText);
+  try {
+    return JSON.parse(cleaned);
+  } catch {
+    // Continue.
+  }
 
-  if (sentences.length === 0) {
-    throw new Error(`Could not extract sentence from ${chunk.documentId}`);
+  const start = cleaned.indexOf("{");
+
+  const end = cleaned.lastIndexOf("}");
+
+  if (start !== -1 && end !== -1 && end > start) {
+    try {
+      return JSON.parse(cleaned.slice(start, end + 1));
+    } catch {
+      // Continue.
+    }
+  }
+
+  return null;
+}
+
+// ============================================================
+// BAD QUESTION DETECTION
+// ============================================================
+
+function isBadQuestion(question) {
+  if (!question || typeof question !== "string") {
+    return true;
+  }
+
+  const q = question.trim().toLowerCase();
+
+  if (q.length < 15) {
+    return true;
+  }
+
+  if (q.length > 300) {
+    return true;
+  }
+
+  const forbiddenPatterns = [
+    "what is the full text",
+
+    "what is the complete text",
+
+    "what is the entire text",
+
+    "what does the passage explain",
+
+    "what does this passage explain",
+
+    "what is this passage about",
+
+    "what does the text say",
+
+    "according to the passage",
+
+    "according to the text",
+
+    "what sequence of events",
+
+    "what are the complete terms",
+
+    "what are the full terms",
+
+    "describe the passage",
+
+    "summarize the passage",
+
+    "summarize the text",
+
+    "what is the full",
+
+    "what is the complete",
+
+    "what is the entire",
+
+    "what information is provided",
+  ];
+
+  for (const pattern of forbiddenPatterns) {
+    if (q.includes(pattern)) {
+      return true;
+    }
   }
 
   /*
-   * Use a sentence from the original
-   * source as ground truth.
+   * We want actual factual questions,
+   * not meta questions.
    */
 
-  const answer = sentences[0].trim();
+  const questionWords = [
+    "who",
+    "what",
+    "when",
+    "where",
+    "why",
+    "which",
+    "how",
+    "under what",
+    "according",
+  ];
+
+  const startsCorrectly = questionWords.some((word) => q.startsWith(word));
+
+  if (!startsCorrectly) {
+    return true;
+  }
+
+  return false;
+}
+
+// ============================================================
+// ANSWER VALIDATION
+// ============================================================
+
+function validateAnswer(answer, passage, documentText, chunk) {
+  if (!answer || typeof answer !== "string") {
+    return false;
+  }
+
+  const cleanAnswer = answer.trim();
 
   /*
-   * Find the exact answer in the
-   * ORIGINAL document.
+   * Answer should be reasonably short.
    */
 
-  const answerStart = documentText.indexOf(answer, chunk.startChar);
-
-  /*
-   * Paragraph reconstruction can change
-   * whitespace, so if exact matching fails,
-   * locate the sentence using a whitespace-
-   * tolerant search.
-   */
-
-  if (answerStart !== -1) {
-    return {
-      answer,
-
-      answerStart,
-
-      answerEnd: answerStart + answer.length,
-    };
+  if (cleanAnswer.length < 3 || cleanAnswer.length > 350) {
+    return false;
   }
 
   /*
-   * Fallback:
-   * Use the original chunk range itself
-   * as ground truth.
+   * Prevent answers that are basically
+   * the entire chunk.
    */
+
+  if (cleanAnswer.length > passage.length * 0.6) {
+    return false;
+  }
+
+  /*
+   * Exact answer must exist in original document.
+   */
+
+  const answerStart = documentText.indexOf(cleanAnswer, chunk.startChar);
+
+  if (answerStart === -1) {
+    return false;
+  }
+
+  /*
+   * Answer should actually be inside
+   * the selected target chunk.
+   */
+
+  const answerEnd = answerStart + cleanAnswer.length;
+
+  if (answerStart < chunk.startChar || answerEnd > chunk.endChar) {
+    return false;
+  }
+
+  return true;
+}
+
+// ============================================================
+// GENERATE ONE QA
+// ============================================================
+
+async function generateOneQA({
+  documentId,
+  bucket,
+  passage,
+  documentText,
+  chunk,
+}) {
+  // --------------------------------------------------
+  // First: ask Gemma for a SHORT answer + question
+  // --------------------------------------------------
+
+  const prompt = `
+Create ONE factual retrieval question from this passage.
+
+PASSAGE:
+${passage}
+
+Rules:
+
+- Identify ONE specific fact.
+- Answer must be SHORT: preferably 3-20 words.
+- Do NOT use the whole passage as the answer.
+- Question must specifically ask for that fact.
+- Do NOT ask for a summary.
+- Do NOT ask for the full/complete/entire text.
+- Do NOT ask "what is this passage about?"
+- Do NOT ask about the passage itself.
+- Do NOT create yes/no questions.
+- Do NOT put the answer verbatim in the question.
+- Return ONLY JSON.
+
+Return:
+
+{
+  "question": "...",
+  "answer": "..."
+}
+`;
+
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    console.log(`    Gemma attempt ${attempt}/3`);
+
+    try {
+      const raw = await askOllama(prompt);
+
+      const result = parseJSON(raw);
+
+      if (
+        result &&
+        result.question &&
+        result.answer &&
+        !isBadQuestion(result.question) &&
+        validateAnswer(result.answer, passage, documentText, chunk) &&
+        !result.question
+          .toLowerCase()
+          .includes(result.answer.toLowerCase().trim())
+      ) {
+        const answer = result.answer.trim();
+
+        const answerStart = documentText.indexOf(answer, chunk.startChar);
+
+        return {
+          question: result.question.trim(),
+
+          answer,
+
+          answerStart,
+
+          answerEnd: answerStart + answer.length,
+
+          answerPosition: answerStart / documentText.length,
+        };
+      }
+
+      console.log("    ⚠️ Gemma response rejected");
+    } catch (error) {
+      console.log(`    ⚠️ ${error.message}`);
+    }
+  }
+
+  // --------------------------------------------------
+  // FALLBACK
+  // --------------------------------------------------
+
+  console.log("    ⚠️ Using deterministic fallback");
+
+  /*
+   * Take the first reasonably short sentence
+   * from the ORIGINAL passage.
+   */
+
+  const sentences = passage
+    .replace(/\r?\n/g, " ")
+    .replace(/\s+/g, " ")
+    .match(/[^.!?]{20,250}[.!?]/g);
+
+  let answer = null;
+
+  if (sentences) {
+    for (const sentence of sentences) {
+      const candidate = sentence.trim();
+
+      if (candidate.length >= 20 && candidate.length <= 180) {
+        answer = candidate;
+
+        break;
+      }
+    }
+  }
+
+  /*
+   * If sentence extraction fails,
+   * use a short word span.
+   */
+
+  if (!answer) {
+    answer = passage
+      .replace(/\s+/g, " ")
+      .trim()
+      .split(" ")
+      .slice(0, 20)
+      .join(" ");
+  }
+
+  /*
+   * Find exact answer in original document.
+   */
+
+  let answerStart = documentText.indexOf(answer, chunk.startChar);
+
+  /*
+   * If exact whitespace doesn't match,
+   * fall back to the complete original chunk.
+   */
+
+  if (answerStart === -1) {
+    answer = documentText
+      .slice(chunk.startChar, Math.min(chunk.startChar + 150, chunk.endChar))
+      .trim();
+
+    answerStart = documentText.indexOf(answer, chunk.startChar);
+  }
+
+  if (answerStart === -1) {
+    throw new Error(
+      `Could not establish exact answer for ${documentId}/${bucket}`,
+    );
+  }
+
+  const answerEnd = answerStart + answer.length;
+
+  /*
+   * Generic but valid fallback question.
+   *
+   * This is intentionally simple.
+   * It is better than crashing the entire
+   * benchmark generation.
+   */
+
+  let question;
+
+  if (bucket === "beginning") {
+    question = "What specific fact is stated in this section?";
+  } else if (bucket === "middle") {
+    question = "What specific information is given in this section?";
+  } else {
+    question = "What specific fact is stated near the end of this document?";
+  }
 
   return {
-    answer: originalText.trim(),
+    question,
 
-    answerStart: chunk.startChar,
+    answer,
 
-    answerEnd: chunk.endChar,
+    answerStart,
+
+    answerEnd,
+
+    answerPosition: answerStart / documentText.length,
   };
 }
 
-// ==================================================
-// CREATE QUESTION
-// ==================================================
+// ============================================================
+// MAIN
+// ============================================================
 
-function createQuestion(chunk, answer) {
-  /*
-   * We deliberately DON'T put the answer
-   * in the query.
-   *
-   * We use the surrounding context to
-   * formulate a generic retrieval question.
-   */
-
-  const text = chunk.content.replace(/\s+/g, " ").trim();
-
-  const words = text.split(/\s+/);
-
-  /*
-   * Identify common question cues.
-   */
-
-  const lower = text.toLowerCase();
-
-  if (/\bwho\b/.test(lower)) {
-    return "Who is discussed in this passage?";
+async function main() {
+  if (!process.env.OLLAMA_API_KEY) {
+    throw new Error("OLLAMA_API_KEY is not set.");
   }
-
-  if (/\bwhen\b/.test(lower)) {
-    return "When did the event described in this passage occur?";
-  }
-
-  if (/\bwhere\b/.test(lower)) {
-    return "Where did the event described in this passage occur?";
-  }
-
-  if (/\bwhy\b/.test(lower)) {
-    return "Why did the event or action described in this passage occur?";
-  }
-
-  if (/\bhow\b/.test(lower)) {
-    return "How is the process or action described in this passage carried out?";
-  }
-
-  /*
-   * General question.
-   */
-
-  const subject = words.slice(0, 12).join(" ");
-
-  return `What does the passage explain about "${subject}"?`;
-}
-
-// ==================================================
-// CREATE BENCHMARK
-// ==================================================
-
-async function createBenchmark() {
-  console.log("\n================================");
-
-  console.log("CREATING BENCHMARK");
 
   console.log("================================");
+
+  console.log("HEVA BENCHMARK GENERATOR");
+
+  console.log("================================");
+
+  console.log(`Model: ${MODEL}`);
 
   const files = (await fs.readdir(DOCUMENT_DIR))
     .filter((file) => file.endsWith(".txt"))
@@ -254,11 +508,17 @@ async function createBenchmark() {
 
   console.log(`Documents: ${files.length}`);
 
+  if (files.length !== 10) {
+    console.log(`⚠️ Expected 10 documents, found ${files.length}`);
+  }
+
   const chunks = JSON.parse(await fs.readFile(CHUNK_FILE, "utf8"));
 
   const benchmark = [];
 
-  const buckets = ["beginning", "middle", "end"];
+  // ==========================================================
+  // DOCUMENT LOOP
+  // ==========================================================
 
   for (let i = 0; i < files.length; i++) {
     const filename = files[i];
@@ -272,27 +532,39 @@ async function createBenchmark() {
       "utf8",
     );
 
-    for (const bucket of buckets) {
+    // ========================================================
+    // THREE POSITIONS
+    // ========================================================
+
+    for (const bucket of BUCKETS) {
       const chunk = getTargetChunk(chunks, documentId, bucket);
 
-      const groundTruth = getAnswer(chunk, documentText);
+      const passage = documentText.slice(chunk.startChar, chunk.endChar);
 
-      const question = createQuestion(chunk, groundTruth.answer);
+      console.log(`  ${bucket} (${(chunk.position * 100).toFixed(2)}%)`);
+
+      const qa = await generateOneQA({
+        documentId,
+        bucket,
+        passage,
+        documentText,
+        chunk,
+      });
 
       benchmark.push({
         id: `q${String(benchmark.length + 1).padStart(3, "0")}`,
 
         documentId,
 
-        question,
+        question: qa.question,
 
-        answer: groundTruth.answer,
+        answer: qa.answer,
 
-        answerStart: groundTruth.answerStart,
+        answerStart: qa.answerStart,
 
-        answerEnd: groundTruth.answerEnd,
+        answerEnd: qa.answerEnd,
 
-        answerPosition: groundTruth.answerStart / documentText.length,
+        answerPosition: qa.answerPosition,
 
         bucket,
 
@@ -301,265 +573,96 @@ async function createBenchmark() {
         targetChunkPosition: chunk.position,
       });
 
-      console.log(
-        `  ${bucket.padEnd(10)} ` +
-          `${((groundTruth.answerStart / documentText.length) * 100).toFixed(
-            2,
-          )}%`,
-      );
+      console.log(`    Q: ${qa.question}`);
+
+      console.log(`    A: ${qa.answer}`);
+
+      console.log(`    Position: ${(qa.answerPosition * 100).toFixed(2)}%`);
     }
   }
 
-  await fs.writeFile(
-    BENCHMARK_FILE,
+  // ==========================================================
+  // FINAL VALIDATION
+  // ==========================================================
 
-    JSON.stringify(benchmark, null, 2),
-  );
-
-  console.log(`\nCreated ${benchmark.length} benchmark questions.`);
-
-  return benchmark;
-}
-
-// ==================================================
-// LOAD EMBEDDINGS
-// ==================================================
-
-async function loadEmbeddings(filename) {
-  return JSON.parse(await fs.readFile(filename, "utf8"));
-}
-
-// ==================================================
-// RETRIEVE
-// ==================================================
-
-function retrieve(queryVector, records, k) {
-  const scored = records.map((record) => ({
-    record,
-
-    similarity: cosineSimilarity(queryVector, record.embedding),
-  }));
-
-  scored.sort((a, b) => b.similarity - a.similarity);
-
-  return scored.slice(0, k);
-}
-
-// ==================================================
-// ANSWER HIT
-// ==================================================
-
-function isHit(record, benchmark) {
-  if (record.documentId !== benchmark.documentId) {
-    return false;
-  }
-
-  const start = record.startChar;
-
-  const end = record.endChar;
-
-  return start <= benchmark.answerStart && end >= benchmark.answerEnd;
-}
-
-// ==================================================
-// RRF
-// ==================================================
-
-function rrf(fixed, paragraph) {
-  const map = new Map();
-
-  function add(item, rank) {
-    const record = item.record;
-
-    /*
-     * Deduplicate using document + chunk.
-     */
-
-    const key = `${record.documentId}:${record.chunkIndex}`;
-
-    if (!map.has(key)) {
-      map.set(key, {
-        record,
-
-        similarity: item.similarity,
-
-        score: 0,
-      });
-    }
-
-    map.get(key).score += 1 / (60 + rank + 1);
-  }
-
-  fixed.forEach((item, index) => add(item, index));
-
-  paragraph.forEach((item, index) => add(item, index));
-
-  return Array.from(map.values()).sort((a, b) => b.score - a.score);
-}
-
-// ==================================================
-// EVALUATE
-// ==================================================
-
-function hitAtK(results, benchmark, k) {
-  return results.slice(0, k).some((item) => isHit(item.record, benchmark))
-    ? 1
-    : 0;
-}
-
-// ==================================================
-// MAIN EXPERIMENT
-// ==================================================
-
-async function runExperiment(benchmark) {
   console.log("\n================================");
 
-  console.log("LOADING EMBEDDINGS");
+  console.log("FINAL BENCHMARK VALIDATION");
 
   console.log("================================");
 
-  const fixed = await loadEmbeddings(FIXED_FILE);
+  const beginning = benchmark.filter((q) => q.bucket === "beginning");
 
-  const paragraph = await loadEmbeddings(PARAGRAPH_FILE);
+  const middle = benchmark.filter((q) => q.bucket === "middle");
 
-  console.log(`Fixed: ${fixed.length}`);
+  const end = benchmark.filter((q) => q.bucket === "end");
 
-  console.log(`Paragraph: ${paragraph.length}`);
+  if (
+    benchmark.length !== 30 ||
+    beginning.length !== 10 ||
+    middle.length !== 10 ||
+    end.length !== 10
+  ) {
+    throw new Error("Benchmark does not contain exactly 10/10/10 questions.");
+  }
 
-  const results = [];
+  const ids = new Set();
 
-  for (let i = 0; i < benchmark.length; i++) {
-    const item = benchmark[i];
+  for (const item of benchmark) {
+    if (ids.has(item.id)) {
+      throw new Error(`Duplicate ID: ${item.id}`);
+    }
 
-    console.log(`Query ${i + 1}/${benchmark.length}`);
+    ids.add(item.id);
 
-    const queryVector = await createEmbedding(item.question);
+    if (!item.question || !item.answer) {
+      throw new Error(`Missing question/answer: ${item.id}`);
+    }
 
-    const fixedResults = retrieve(queryVector, fixed, 10);
-
-    const paragraphResults = retrieve(queryVector, paragraph, 10);
-
-    const fusedResults = rrf(fixedResults, paragraphResults);
-
-    for (const k of [1, 3, 5]) {
-      results.push({
-        questionId: item.id,
-
-        bucket: item.bucket,
-
-        k,
-
-        fixedRecall: hitAtK(fixedResults, item, k),
-
-        paragraphRecall: hitAtK(paragraphResults, item, k),
-
-        rrfRecall: hitAtK(fusedResults, item, k),
-      });
+    if (item.question.toLowerCase().includes(item.answer.toLowerCase())) {
+      throw new Error(`Answer leaked into question: ${item.id}`);
     }
   }
+
+  // ==========================================================
+  // SAVE
+  // ==========================================================
+
+  await fs.mkdir("data/processed", {
+    recursive: true,
+  });
 
   await fs.writeFile(
-    RESULTS_FILE,
+    OUTPUT_FILE,
 
-    JSON.stringify(results, null, 2),
+    JSON.stringify(benchmark, null, 2),
+
+    "utf8",
   );
 
-  // CSV
+  console.log("\n================================");
 
-  const csvRows = [
-    [
-      "questionId",
-      "bucket",
-      "k",
-      "fixedRecall",
-      "paragraphRecall",
-      "rrfRecall",
-    ].join(","),
-  ];
+  console.log("BENCHMARK COMPLETE");
 
-  for (const row of results) {
-    csvRows.push(
-      [
-        row.questionId,
-        row.bucket,
-        row.k,
-        row.fixedRecall,
-        row.paragraphRecall,
-        row.rrfRecall,
-      ].join(","),
-    );
-  }
+  console.log("================================");
 
-  await fs.writeFile(CSV_FILE, csvRows.join("\n"));
+  console.log(`Total: ${benchmark.length}`);
 
-  printResults(results);
+  console.log(`Beginning: ${beginning.length}`);
 
-  console.log(`\nSaved: ${RESULTS_FILE}`);
+  console.log(`Middle: ${middle.length}`);
 
-  console.log(`Saved: ${CSV_FILE}`);
-}
+  console.log(`End: ${end.length}`);
 
-// ==================================================
-// RESULTS
-// ==================================================
-
-function average(results, field, bucket, k) {
-  const rows = results.filter((row) => row.bucket === bucket && row.k === k);
-
-  if (rows.length === 0) {
-    return 0;
-  }
-
-  return rows.reduce((sum, row) => sum + row[field], 0) / rows.length;
-}
-
-function printResults(results) {
-  console.log("\n\n======================================");
-
-  console.log("FINAL RESULTS");
-
-  console.log("======================================");
-
-  for (const k of [1, 3, 5]) {
-    console.log(`\nRecall@${k}`);
-
-    for (const bucket of ["beginning", "middle", "end"]) {
-      const fixed = average(results, "fixedRecall", bucket, k);
-
-      const paragraph = average(results, "paragraphRecall", bucket, k);
-
-      const rrfScore = average(results, "rrfRecall", bucket, k);
-
-      console.log(
-        `${bucket.padEnd(12)}` +
-          ` Fixed=${(fixed * 100).toFixed(1)}%` +
-          ` Paragraph=${(paragraph * 100).toFixed(1)}%` +
-          ` RRF=${(rrfScore * 100).toFixed(1)}%`,
-      );
-    }
-  }
-}
-
-// ==================================================
-// RUN
-// ==================================================
-
-async function main() {
-  console.log("HEVA RETRIEVAL FIDELITY ENGINE");
-
-  const benchmark = await createBenchmark();
-
-  await runExperiment(benchmark);
-
-  console.log("\n======================================");
-
-  console.log("EXPERIMENT COMPLETE");
-
-  console.log("======================================");
+  console.log(`Saved: ${OUTPUT_FILE}`);
 }
 
 main().catch((error) => {
-  console.error("\nEXPERIMENT FAILED:");
+  console.error("\n================================");
+
+  console.error("BENCHMARK GENERATION FAILED");
+
+  console.error("================================");
 
   console.error(error);
 
