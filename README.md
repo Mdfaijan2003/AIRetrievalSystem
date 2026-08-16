@@ -130,7 +130,7 @@ The resulting candidates are ranked by RRF score.
 
 ### Recall@5 by Answer Position
 
-![Recall@5 by Answer Position](results/recall_at5_by_position.png)
+![Recall@5 by Answer Position](data/results/recall_at5_by_position.png)
 
 ### Recall@5 by position
 
