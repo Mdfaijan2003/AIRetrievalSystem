@@ -1,0 +1,722 @@
+[
+  {
+    "questionId": "q001",
+    "bucket": "beginning",
+    "k": 1,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q001",
+    "bucket": "beginning",
+    "k": 3,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q001",
+    "bucket": "beginning",
+    "k": 5,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q002",
+    "bucket": "middle",
+    "k": 1,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q002",
+    "bucket": "middle",
+    "k": 3,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q002",
+    "bucket": "middle",
+    "k": 5,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q003",
+    "bucket": "end",
+    "k": 1,
+    "fixedRecall": 0,
+    "paragraphRecall": 1,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q003",
+    "bucket": "end",
+    "k": 3,
+    "fixedRecall": 0,
+    "paragraphRecall": 1,
+    "rrfRecall": 1
+  },
+  {
+    "questionId": "q003",
+    "bucket": "end",
+    "k": 5,
+    "fixedRecall": 0,
+    "paragraphRecall": 1,
+    "rrfRecall": 1
+  },
+  {
+    "questionId": "q004",
+    "bucket": "beginning",
+    "k": 1,
+    "fixedRecall": 1,
+    "paragraphRecall": 1,
+    "rrfRecall": 1
+  },
+  {
+    "questionId": "q004",
+    "bucket": "beginning",
+    "k": 3,
+    "fixedRecall": 1,
+    "paragraphRecall": 1,
+    "rrfRecall": 1
+  },
+  {
+    "questionId": "q004",
+    "bucket": "beginning",
+    "k": 5,
+    "fixedRecall": 1,
+    "paragraphRecall": 1,
+    "rrfRecall": 1
+  },
+  {
+    "questionId": "q005",
+    "bucket": "middle",
+    "k": 1,
+    "fixedRecall": 1,
+    "paragraphRecall": 1,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q005",
+    "bucket": "middle",
+    "k": 3,
+    "fixedRecall": 1,
+    "paragraphRecall": 1,
+    "rrfRecall": 1
+  },
+  {
+    "questionId": "q005",
+    "bucket": "middle",
+    "k": 5,
+    "fixedRecall": 1,
+    "paragraphRecall": 1,
+    "rrfRecall": 1
+  },
+  {
+    "questionId": "q006",
+    "bucket": "end",
+    "k": 1,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q006",
+    "bucket": "end",
+    "k": 3,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q006",
+    "bucket": "end",
+    "k": 5,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q007",
+    "bucket": "beginning",
+    "k": 1,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q007",
+    "bucket": "beginning",
+    "k": 3,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q007",
+    "bucket": "beginning",
+    "k": 5,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q008",
+    "bucket": "middle",
+    "k": 1,
+    "fixedRecall": 0,
+    "paragraphRecall": 1,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q008",
+    "bucket": "middle",
+    "k": 3,
+    "fixedRecall": 1,
+    "paragraphRecall": 1,
+    "rrfRecall": 1
+  },
+  {
+    "questionId": "q008",
+    "bucket": "middle",
+    "k": 5,
+    "fixedRecall": 1,
+    "paragraphRecall": 1,
+    "rrfRecall": 1
+  },
+  {
+    "questionId": "q009",
+    "bucket": "end",
+    "k": 1,
+    "fixedRecall": 1,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q009",
+    "bucket": "end",
+    "k": 3,
+    "fixedRecall": 1,
+    "paragraphRecall": 0,
+    "rrfRecall": 1
+  },
+  {
+    "questionId": "q009",
+    "bucket": "end",
+    "k": 5,
+    "fixedRecall": 1,
+    "paragraphRecall": 0,
+    "rrfRecall": 1
+  },
+  {
+    "questionId": "q010",
+    "bucket": "beginning",
+    "k": 1,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q010",
+    "bucket": "beginning",
+    "k": 3,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q010",
+    "bucket": "beginning",
+    "k": 5,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q011",
+    "bucket": "middle",
+    "k": 1,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q011",
+    "bucket": "middle",
+    "k": 3,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q011",
+    "bucket": "middle",
+    "k": 5,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q012",
+    "bucket": "end",
+    "k": 1,
+    "fixedRecall": 0,
+    "paragraphRecall": 1,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q012",
+    "bucket": "end",
+    "k": 3,
+    "fixedRecall": 1,
+    "paragraphRecall": 1,
+    "rrfRecall": 1
+  },
+  {
+    "questionId": "q012",
+    "bucket": "end",
+    "k": 5,
+    "fixedRecall": 1,
+    "paragraphRecall": 1,
+    "rrfRecall": 1
+  },
+  {
+    "questionId": "q013",
+    "bucket": "beginning",
+    "k": 1,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q013",
+    "bucket": "beginning",
+    "k": 3,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q013",
+    "bucket": "beginning",
+    "k": 5,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q014",
+    "bucket": "middle",
+    "k": 1,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q014",
+    "bucket": "middle",
+    "k": 3,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q014",
+    "bucket": "middle",
+    "k": 5,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q015",
+    "bucket": "end",
+    "k": 1,
+    "fixedRecall": 1,
+    "paragraphRecall": 0,
+    "rrfRecall": 1
+  },
+  {
+    "questionId": "q015",
+    "bucket": "end",
+    "k": 3,
+    "fixedRecall": 1,
+    "paragraphRecall": 0,
+    "rrfRecall": 1
+  },
+  {
+    "questionId": "q015",
+    "bucket": "end",
+    "k": 5,
+    "fixedRecall": 1,
+    "paragraphRecall": 0,
+    "rrfRecall": 1
+  },
+  {
+    "questionId": "q016",
+    "bucket": "beginning",
+    "k": 1,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 1
+  },
+  {
+    "questionId": "q016",
+    "bucket": "beginning",
+    "k": 3,
+    "fixedRecall": 0,
+    "paragraphRecall": 1,
+    "rrfRecall": 1
+  },
+  {
+    "questionId": "q016",
+    "bucket": "beginning",
+    "k": 5,
+    "fixedRecall": 1,
+    "paragraphRecall": 1,
+    "rrfRecall": 1
+  },
+  {
+    "questionId": "q017",
+    "bucket": "middle",
+    "k": 1,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q017",
+    "bucket": "middle",
+    "k": 3,
+    "fixedRecall": 1,
+    "paragraphRecall": 0,
+    "rrfRecall": 1
+  },
+  {
+    "questionId": "q017",
+    "bucket": "middle",
+    "k": 5,
+    "fixedRecall": 1,
+    "paragraphRecall": 0,
+    "rrfRecall": 1
+  },
+  {
+    "questionId": "q018",
+    "bucket": "end",
+    "k": 1,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q018",
+    "bucket": "end",
+    "k": 3,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q018",
+    "bucket": "end",
+    "k": 5,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q019",
+    "bucket": "beginning",
+    "k": 1,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q019",
+    "bucket": "beginning",
+    "k": 3,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q019",
+    "bucket": "beginning",
+    "k": 5,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q020",
+    "bucket": "middle",
+    "k": 1,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q020",
+    "bucket": "middle",
+    "k": 3,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q020",
+    "bucket": "middle",
+    "k": 5,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q021",
+    "bucket": "end",
+    "k": 1,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q021",
+    "bucket": "end",
+    "k": 3,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q021",
+    "bucket": "end",
+    "k": 5,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q022",
+    "bucket": "beginning",
+    "k": 1,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q022",
+    "bucket": "beginning",
+    "k": 3,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q022",
+    "bucket": "beginning",
+    "k": 5,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q023",
+    "bucket": "middle",
+    "k": 1,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q023",
+    "bucket": "middle",
+    "k": 3,
+    "fixedRecall": 0,
+    "paragraphRecall": 1,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q023",
+    "bucket": "middle",
+    "k": 5,
+    "fixedRecall": 0,
+    "paragraphRecall": 1,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q024",
+    "bucket": "end",
+    "k": 1,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q024",
+    "bucket": "end",
+    "k": 3,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q024",
+    "bucket": "end",
+    "k": 5,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q025",
+    "bucket": "beginning",
+    "k": 1,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q025",
+    "bucket": "beginning",
+    "k": 3,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q025",
+    "bucket": "beginning",
+    "k": 5,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q026",
+    "bucket": "middle",
+    "k": 1,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q026",
+    "bucket": "middle",
+    "k": 3,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q026",
+    "bucket": "middle",
+    "k": 5,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q027",
+    "bucket": "end",
+    "k": 1,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q027",
+    "bucket": "end",
+    "k": 3,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q027",
+    "bucket": "end",
+    "k": 5,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q028",
+    "bucket": "beginning",
+    "k": 1,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q028",
+    "bucket": "beginning",
+    "k": 3,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q028",
+    "bucket": "beginning",
+    "k": 5,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q029",
+    "bucket": "middle",
+    "k": 1,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q029",
+    "bucket": "middle",
+    "k": 3,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q029",
+    "bucket": "middle",
+    "k": 5,
+    "fixedRecall": 0,
+    "paragraphRecall": 0,
+    "rrfRecall": 0
+  },
+  {
+    "questionId": "q030",
+    "bucket": "end",
+    "k": 1,
+    "fixedRecall": 1,
+    "paragraphRecall": 1,
+    "rrfRecall": 1
+  },
+  {
+    "questionId": "q030",
+    "bucket": "end",
+    "k": 3,
+    "fixedRecall": 1,
+    "paragraphRecall": 1,
+    "rrfRecall": 1
+  },
+  {
+    "questionId": "q030",
+    "bucket": "end",
+    "k": 5,
+    "fixedRecall": 1,
+    "paragraphRecall": 1,
+    "rrfRecall": 1
+  }
+]
